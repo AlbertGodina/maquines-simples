@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Màquines Simples</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🔬 Simulador de Màquines Simples</h1>
+        <p>Entorn interactiu per a docents i alumnes de secundària.</p>
+    </header>
+
+    <div class="container">
+
+        <section class="machine-box" id="palanca">
+            <h2>⚙️ Palanca</h2>
+            
+
+[Image of a lever with fulcrum, effort, and load labeled]
+
+            <p class="formula">Principi: $F_p \cdot d_p = F_r \cdot d_r$</p>
+            
+            <div class="input-group">
+                <label>Força Resistència - Força en Newtons (N):</label>
+                <input type="number" id="Fr_pal" value="100">
+            </div>
+            <div class="input-group">
+                <label>Braç Resistència ($d_r$) [m]:</label>
+                <input type="number" id="dr_pal" value="0.5" step="0.1">
+            </div>
+            <div class="input-group">
+                <label>Braç Potència ($d_p$) [m]:</label>
+                <input type="number" id="dp_pal" value="1.5" step="0.1">
+            </div>
+            
+            <button onclick="calcularPalanca()">Calcular Força Potència</button>
+            <p class="resultat">Força necesaria ($F_p$): <span id="res_pal">--</span> N</p>
+        </section>
+
+        <section class="machine-box" id="politja">
+            <h2>⚙️ Politges (Polispast)</h2>
+            
+
+[Image of a fixed pulley and a block and tackle system labeled]
+
+            <p class="formula">Fórmula: $F = \frac{R}{2 \cdot n}$ (n = nº politges mòbils)</p>
+            
+            <div class="input-group">
+                <label>Càrrega a aixecar - Força en Newtons (N):</label>
+                <input type="number" id="R_pol" value="500">
+            </div>
+            <div class="input-group">
+                <label>Nº Politges Mòbils ($n$):</label>
+                <input type="number" id="n_pol" value="2" min="0">
+            </div>
+            
+            <button onclick="calcularPolitja()">Calcular Força</button>
+            <p class="resultat">Força necesaria ($F$): <span id="res_pol">--</span> N</p>
+        </section>
+
+        <section class="machine-box" id="plainclinat">
+            <h2>⚙️ Pla Inclinat</h2>
+            
+            <p class="formula">Principi: $F \cdot L = R \cdot h$</p>
+            
+            <div class="input-group">
+                <label>Pes de l'objecte - Força en Newtons (N):</label>
+                <input type="number" id="R_pla" value="800">
+            </div>
+            <div class="input-group">
+                <label>Alçada ($h$) [m]:</label>
+                <input type="number" id="h_pla" value="1" step="0.1">
+            </div>
+            <div class="input-group">
+                <label>Longitud Pla ($L$) [m]:</label>
+                <input type="number" id="L_pla" value="4" step="0.1">
+            </div>
+            
+            <button onclick="calcularPlaInclinat()">Calcular Força</button>
+            <p class="resultat">Força necesaria ($F$): <span id="res_pla">--</span> N</p>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
